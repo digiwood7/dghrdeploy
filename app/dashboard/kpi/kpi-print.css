@@ -1,0 +1,198 @@
+@media print {
+  /* 페이지 설정 */
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  /* body 여백 제거 */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* HTML 전체 */
+  html {
+    background: white !important;
+  }
+
+  /* 사이드바 숨기기 */
+  aside,
+  nav,
+  header:not(.kpi-header),
+  footer {
+    display: none !important;
+  }
+
+  /* 메인 컨텐츠만 표시 */
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: white !important;
+  }
+
+  /* 대시보드 레이아웃 조정 */
+  body > div,
+  #__next,
+  [class*="layout"] {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* KPI 컨테이너 */
+  .kpi-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  /* 불필요한 버튼/요소 숨기기 */
+  .no-print,
+  button,
+  select,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* 입력 필드는 테두리 제거하고 값만 표시 */
+  input[type="number"] {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+  /* 배경색 제거 (잉크 절약) */
+  * {
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  /* 헤더 스타일 조정 */
+  .kpi-header {
+    background: #1e293b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+    page-break-after: avoid;
+  }
+
+  /* 섹션 페이지 나누기 방지 */
+  section {
+    page-break-inside: avoid;
+    margin-bottom: 8px !important;
+  }
+
+  /* 테이블 행 나누기 방지 */
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  /* 테이블 헤더 반복 */
+  thead {
+    display: table-header-group;
+  }
+
+  /* 최종 결과 섹션 */
+  .final-section {
+    background: #1e293b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+    page-break-inside: avoid;
+  }
+
+  /* 출력 시 표시할 요소 */
+  .print-show {
+    display: inline !important;
+  }
+
+  /* 색상 유지 */
+  .text-blue-600,
+  .text-green-600,
+  .text-orange-600,
+  .text-red-500,
+  .bg-blue-600,
+  .bg-green-600,
+  .bg-orange-500,
+  .bg-red-500,
+  .bg-yellow-500 {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+  }
+
+  /* 테두리 유지 */
+  table,
+  th,
+  td {
+    border-color: #e2e8f0 !important;
+  }
+
+  /* 여백 최적화 */
+  .p-2,
+  .p-3,
+  .p-4,
+  .md\:p-4,
+  .md\:p-8 {
+    padding: 4px !important;
+  }
+
+  .space-y-4 > * + * {
+    margin-top: 6px !important;
+  }
+
+  /* 폰트 크기 출력 최적화 */
+  * {
+    font-size: 11px !important;
+  }
+
+  h1 {
+    font-size: 18px !important;
+  }
+
+  h2 {
+    font-size: 14px !important;
+  }
+
+  h3 {
+    font-size: 12px !important;
+  }
+
+  /* 테이블 폰트 */
+  table {
+    font-size: 10px !important;
+  }
+
+  table th,
+  table td {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+  }
+
+  /* 입력 필드 폰트 */
+  input {
+    font-size: 10px !important;
+  }
+
+  /* 최종 점수 폰트 (특별히 크게) */
+  .final-section * {
+    font-size: 11px !important;
+  }
+
+  .final-section .text-3xl,
+  .final-section .text-4xl,
+  .final-section .md\:text-4xl {
+    font-size: 24px !important;
+  }
+}

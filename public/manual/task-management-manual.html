@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무관리 사용 매뉴얼 - 디지우드 HR</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 20mm;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    color: #1a1a1a;
+    line-height: 1.6;
+    background: #fff;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 15mm 20mm;
+  }
+
+  /* 표지 */
+  .cover {
+    text-align: center;
+    padding: 60px 0 40px;
+    border-bottom: 3px solid #166534;
+    margin-bottom: 40px;
+    page-break-after: always;
+  }
+  .cover-logo {
+    font-size: 14px;
+    color: #166534;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .cover h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #166534;
+    margin-bottom: 8px;
+  }
+  .cover h2 {
+    font-size: 18px;
+    font-weight: 400;
+    color: #555;
+    margin-bottom: 40px;
+  }
+  .cover-info {
+    font-size: 13px;
+    color: #888;
+  }
+  .cover-info p { margin: 4px 0; }
+
+  /* 목차 */
+  .toc {
+    margin-bottom: 40px;
+    page-break-after: always;
+  }
+  .toc h2 {
+    font-size: 22px;
+    color: #166534;
+    border-bottom: 2px solid #166534;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+  }
+  .toc ol li {
+    counter-increment: toc;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
+  }
+  .toc ol li::before {
+    content: counter(toc) ".";
+    font-weight: 700;
+    color: #166534;
+    margin-right: 12px;
+    display: inline-block;
+    width: 24px;
+  }
+
+  /* 섹션 */
+  .section {
+    margin-bottom: 36px;
+    page-break-inside: avoid;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 6px;
+    padding-left: 12px;
+    border-left: 4px solid #166534;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 16px;
+    padding-left: 16px;
+  }
+  .section img {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  /* 단계 번호 */
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #166534;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  /* 팁 박스 */
+  .tip-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0 16px;
+    font-size: 13px;
+    color: #166534;
+  }
+  .tip-box strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  /* 경고 박스 */
+  .warn-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0 16px;
+    font-size: 13px;
+    color: #92400e;
+  }
+  .warn-box strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* 표 */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #333;
+  }
+  td { color: #555; }
+
+  /* 인쇄 */
+  @media print {
+    body { padding: 0; max-width: none; }
+    .section { page-break-inside: avoid; }
+    .cover { page-break-after: always; }
+    .toc { page-break-after: always; }
+  }
+
+  /* 구분선 */
+  hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 30px 0;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+  }
+</style>
+</head>
+<body>
+
+<!-- 표지 -->
+<div class="cover">
+  <div class="cover-logo">DIGIWOOD HR SYSTEM</div>
+  <h1>업무관리 사용 매뉴얼</h1>
+  <h2>Task Management User Guide</h2>
+  <div style="margin: 40px 0;">
+    <img src="step01-main.png" style="width: 85%; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);" />
+  </div>
+  <div class="cover-info">
+    <p>버전 1.0 | 2026년 2월</p>
+    <p>(주)디지우드</p>
+  </div>
+</div>
+
+<!-- 목차 -->
+<div class="toc">
+  <h2>목차</h2>
+  <ol>
+    <li>업무관리 화면 구성</li>
+    <li>부서(팀) 전환</li>
+    <li>업무 추가하기</li>
+    <li>업무 내용 입력 및 수정</li>
+    <li>구분/상태 변경하기</li>
+    <li>업무 완료 처리</li>
+    <li>완료업무 조회</li>
+    <li>카테고리 설정 (관리자)</li>
+    <li>권한별 기능 안내</li>
+  </ol>
+</div>
+
+<!-- 1. 화면 구성 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">1</span> 업무관리 화면 구성</h3>
+  <p class="section-desc">
+    좌측 사이드바 메뉴에서 <b>"업무관리"</b>를 클릭하면 업무관리 화면으로 이동합니다.<br>
+    화면은 크게 <b>부서 탭</b>, <b>진행업무/완료업무 전환 탭</b>, <b>팀원별 업무 카드</b>로 구성됩니다.
+  </p>
+  <img src="step01-main.png" alt="업무관리 메인 화면" />
+  <div class="tip-box">
+    <strong>TIP - 화면 구성 요소</strong>
+    &bull; <b>상단 부서 탭</b>: 관리팀, 디자인/마케팅팀, 생산팀 등 부서 전환<br>
+    &bull; <b>진행업무 / 완료업무</b>: 현재 진행 중인 업무와 완료된 업무를 전환하여 조회<br>
+    &bull; <b>카테고리 설정</b> (톱니바퀴 아이콘): 업무 구분 및 상태 항목을 커스터마이징<br>
+    &bull; <b>팀원 카드</b>: 각 팀원별로 배정된 업무 목록을 카드 형태로 표시
+  </div>
+</div>
+
+<hr>
+
+<!-- 2. 부서 전환 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">2</span> 부서(팀) 전환</h3>
+  <p class="section-desc">
+    화면 상단의 <b>부서 탭</b>을 클릭하면 해당 부서의 업무 목록으로 전환됩니다.<br>
+    최고관리자(super_admin)는 모든 부서를 조회할 수 있으며, 일반 사용자는 소속 부서만 표시됩니다.
+  </p>
+  <img src="step09-department-tab.png" alt="부서 탭 전환" />
+  <div class="tip-box">
+    <strong>TIP</strong>
+    선택된 부서 탭은 <b>녹색 배경</b>으로 강조 표시됩니다. 위 예시는 "디자인/마케팅팀"을 선택한 화면입니다.
+  </div>
+</div>
+
+<hr>
+
+<!-- 3. 업무 추가 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">3</span> 업무 추가하기</h3>
+  <p class="section-desc">
+    각 팀원 카드 하단의 <b>"+ OOO OO 업무 추가"</b> 버튼을 클릭하면 새 업무가 즉시 추가됩니다.<br>
+    기본값으로 구분은 "주간", 상태는 "대기"로 설정됩니다.
+  </p>
+  <img src="step02-add-task.png" alt="업무 추가 버튼 클릭" />
+  <div class="warn-box">
+    <strong>참고</strong>
+    일반 사용자(user)는 <b>본인에게만</b> 업무를 추가할 수 있습니다.<br>
+    관리자(manager) 이상은 소속 부서 모든 팀원에게 업무를 추가할 수 있습니다.
+  </div>
+</div>
+
+<hr>
+
+<!-- 4. 업무 내용 입력 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">4</span> 업무 내용 입력 및 수정</h3>
+  <p class="section-desc">
+    추가된 업무의 <b>"업무 내용 입력..."</b> 또는 <b>"특이사항..."</b> 영역을 <b>클릭</b>하면 바로 텍스트를 입력할 수 있습니다.<br>
+    입력 후 다른 곳을 클릭하면 <b>자동으로 저장</b>됩니다. 별도의 저장 버튼은 필요 없습니다.
+  </p>
+  <img src="step03-edit-content.png" alt="업무 내용 인라인 편집" />
+  <div class="tip-box">
+    <strong>TIP - 자동 저장</strong>
+    업무 내용과 특이사항은 입력 영역에서 포커스가 빠져나가면(다른 곳 클릭, Tab 키 등) <b>자동으로 DB에 저장</b>됩니다.
+    별도로 "저장" 버튼을 누를 필요가 없어 편리합니다.
+  </div>
+</div>
+
+<hr>
+
+<!-- 5. 구분/상태 변경 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">5</span> 구분 / 상태 변경하기</h3>
+  <p class="section-desc">
+    각 업무 행의 <b>구분</b> 또는 <b>상태</b> 배지를 클릭하면 드롭다운 메뉴가 나타납니다.<br>
+    원하는 항목을 선택하면 <b>즉시 변경</b>됩니다.
+  </p>
+
+  <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+    <div style="flex: 1;">
+      <p style="font-size: 13px; font-weight: 600; color: #666; margin-bottom: 6px; text-align: center;">구분 드롭다운</p>
+      <img src="step04-dropdown.png" alt="구분 드롭다운" />
+    </div>
+    <div style="flex: 1;">
+      <p style="font-size: 13px; font-weight: 600; color: #666; margin-bottom: 6px; text-align: center;">상태 드롭다운</p>
+      <img src="step05-status-dropdown.png" alt="상태 드롭다운" />
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 50%;">구분 (업무 유형)</th>
+        <th style="width: 50%;">상태</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>일일, 주간, 월간, 루틴</td>
+        <td>대기, 진행중, 완료, 보류</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip-box">
+    <strong>TIP</strong>
+    구분과 상태 항목은 관리자가 "카테고리 설정"에서 추가/수정/삭제할 수 있습니다 (8번 참고).
+  </div>
+</div>
+
+<hr>
+
+<!-- 6. 업무 완료 처리 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">6</span> 업무 완료 처리</h3>
+  <p class="section-desc">
+    상태를 <b>"완료"</b>로 변경하면 확인 모달이 나타납니다.<br>
+    <b>"완료 처리"</b> 버튼을 클릭하면 해당 업무가 진행업무 목록에서 사라지고 <b>완료업무 탭</b>으로 이동합니다.
+  </p>
+  <img src="step06-complete-modal.png" alt="완료 확인 모달" />
+  <div class="warn-box">
+    <strong>참고</strong>
+    &bull; "취소" 버튼을 누르면 상태 변경이 취소됩니다.<br>
+    &bull; 완료 처리된 업무는 <b>완료업무 탭</b>에서 확인할 수 있습니다.<br>
+    &bull; 완료일은 완료 처리를 한 날짜가 자동으로 기록됩니다.
+  </div>
+</div>
+
+<hr>
+
+<!-- 7. 완료업무 조회 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">7</span> 완료업무 조회</h3>
+  <p class="section-desc">
+    상단의 <b>"완료업무"</b> 탭을 클릭하면 완료된 업무 목록을 확인할 수 있습니다.<br>
+    연도별 필터(< 2026년 >)로 과거 완료 업무를 조회할 수 있으며, 팀원별 카드로 그룹핑되어 표시됩니다.
+  </p>
+  <img src="step07-completed-tab.png" alt="완료업무 탭" />
+  <div class="tip-box">
+    <strong>TIP - 연도별 조회</strong>
+    화살표 버튼(&lt; &gt;)을 클릭하여 이전/다음 연도의 완료 업무를 조회할 수 있습니다.
+    각 업무 행의 오른쪽에 <b>완료일</b>이 표시됩니다.
+  </div>
+</div>
+
+<hr>
+
+<!-- 8. 카테고리 설정 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">8</span> 카테고리 설정 (관리자)</h3>
+  <p class="section-desc">
+    우측 상단의 <b>톱니바퀴(설정) 아이콘</b>을 클릭하면 카테고리 설정 모달이 열립니다.<br>
+    "구분 (업무 유형)"과 "상태" 탭을 전환하며 항목을 관리할 수 있습니다.
+  </p>
+  <img src="step08-category-settings.png" alt="카테고리 설정 모달" />
+
+  <table>
+    <thead>
+      <tr>
+        <th>기능</th>
+        <th>사용 방법</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>항목 추가</b></td>
+        <td>하단 입력란에 이름 입력 후 "추가" 버튼 클릭</td>
+      </tr>
+      <tr>
+        <td><b>이름 수정</b></td>
+        <td>항목명을 클릭하여 직접 수정</td>
+      </tr>
+      <tr>
+        <td><b>순서 변경</b></td>
+        <td>좌측 드래그 핸들(:::)을 잡고 끌어서 순서 변경</td>
+      </tr>
+      <tr>
+        <td><b>항목 삭제</b></td>
+        <td>우측 휴지통 아이콘 클릭</td>
+      </tr>
+      <tr>
+        <td><b>저장</b></td>
+        <td>변경 완료 후 <b>"저장"</b> 버튼 클릭 (필수)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>참고</strong>
+    카테고리 설정은 <b>관리자(manager) 이상</b>만 사용할 수 있습니다.
+    변경된 카테고리는 해당 부서의 모든 팀원에게 적용됩니다.
+  </div>
+</div>
+
+<hr>
+
+<!-- 9. 권한 안내 -->
+<div class="section">
+  <h3 class="section-title"><span class="step-num">9</span> 권한별 기능 안내</h3>
+  <p class="section-desc">
+    사용자 역할에 따라 사용할 수 있는 기능이 다릅니다.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>기능</th>
+        <th>일반 사용자</th>
+        <th>관리자</th>
+        <th>최고관리자</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>소속 부서 업무 조회</td>
+        <td style="text-align:center; color:#166534;">O</td>
+        <td style="text-align:center; color:#166534;">O</td>
+        <td style="text-align:center; color:#166534;">전체 부서</td>
+      </tr>
+      <tr>
+        <td>본인 업무 추가/수정/삭제</td>
+        <td style="text-align:center; color:#166534;">O</td>
+        <td style="text-align:center; color:#166534;">O</td>
+        <td style="text-align:center; color:#166534;">O</td>
+      </tr>
+      <tr>
+        <td>타인 업무 추가/수정/삭제</td>
+        <td style="text-align:center; color:#dc2626;">X</td>
+        <td style="text-align:center; color:#166534;">O (소속 부서)</td>
+        <td style="text-align:center; color:#166534;">O (전체)</td>
+      </tr>
+      <tr>
+        <td>업무 드래그 순서 변경</td>
+        <td style="text-align:center; color:#166534;">본인만</td>
+        <td style="text-align:center; color:#166534;">O (소속 부서)</td>
+        <td style="text-align:center; color:#166534;">O (전체)</td>
+      </tr>
+      <tr>
+        <td>팀원 카드 순서 변경</td>
+        <td style="text-align:center; color:#dc2626;">X</td>
+        <td style="text-align:center; color:#166534;">O</td>
+        <td style="text-align:center; color:#166534;">O</td>
+      </tr>
+      <tr>
+        <td>카테고리 설정</td>
+        <td style="text-align:center; color:#dc2626;">X</td>
+        <td style="text-align:center; color:#166534;">O</td>
+        <td style="text-align:center; color:#166534;">O</td>
+      </tr>
+      <tr>
+        <td>부서 탭 전환</td>
+        <td style="text-align:center; color:#dc2626;">X</td>
+        <td style="text-align:center; color:#dc2626;">X</td>
+        <td style="text-align:center; color:#166534;">O</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  &copy; 2026 (주)디지우드 | 디지우드 HR 시스템 v1.2.0 | 본 문서는 내부 사용 목적으로 제작되었습니다.
+</div>
+
+</body>
+</html>
